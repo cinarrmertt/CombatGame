@@ -26,6 +26,11 @@ public class PlayerSprintState : PlayerBaseState
 
         if (player.input.jumpPressed && player.controller.isGrounded)
             player.SwitchState(player.JumpState);
+        
+        if (player.input.attackPressed)
+        {
+            player.SwitchState(player.AttackState);
+        }
     }
 
     public override void ExitState(PlayerStateManager player) { }

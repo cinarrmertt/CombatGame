@@ -5,13 +5,14 @@ using UnityEngine.InputSystem;
 public class PlayerLocomotionInput : MonoBehaviour,PlayerControls.IPlayerMapActions
 {
     public PlayerControls playerControls { get;private set; }
-    public Vector2 moveInput { get;private set; }
-    public Vector2 lookInput { get;private set; }
-    public float scrollInput { get;private set; }
+    public Vector2 moveInput { get; private set; }
+    public Vector2 lookInput { get; private set; }
+    public float scrollInput { get; private set; }
     
     public bool isSprinting { get; private set; }
-    
     public bool jumpPressed { get; private set; }
+    
+    public bool attackPressed { get; private set; }
 
     private void OnEnable()
     {
@@ -27,6 +28,8 @@ public class PlayerLocomotionInput : MonoBehaviour,PlayerControls.IPlayerMapActi
         playerControls.PlayerMap.Disable();
         playerControls.PlayerMap.RemoveCallbacks(this);
     }
+    
+    public void UseAttackInput() => attackPressed = false;
     
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -53,5 +56,11 @@ public class PlayerLocomotionInput : MonoBehaviour,PlayerControls.IPlayerMapActi
     {
         if (context.started) jumpPressed = true;
         else if (context.canceled) jumpPressed = false;
+    }
+
+    public void OnAttack(InputAction.CallbackContext context)
+    {
+        if (context.started) attackPressed = true;
+        else if (context.canceled) attackPressed = false;
     }
 }

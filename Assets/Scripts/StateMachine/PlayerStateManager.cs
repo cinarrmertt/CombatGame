@@ -5,12 +5,13 @@ public enum PlayerStateEnum
     Idle,
     Walk,
     Sprint,
-    Jump
+    Jump,
+    Attack,
 }
 public class PlayerStateManager : MonoBehaviour
 {
     [Header("Debug")]
-    [SerializeField] private PlayerStateEnum currentEnumState; // Inspector'dan izlemek için
+    [SerializeField] private PlayerStateEnum currentEnumState; 
     
     [Header("States")]
     public PlayerBaseState currentState;
@@ -18,7 +19,8 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerWalkState WalkState = new PlayerWalkState();
     public PlayerSprintState SprintState = new PlayerSprintState();
     public PlayerJumpState JumpState = new PlayerJumpState();
-
+    public PlayerAttackState AttackState = new PlayerAttackState();
+    
     [Header("References")]
     [HideInInspector] public CharacterController controller;
     [HideInInspector] public PlayerLocomotionInput input;
@@ -51,7 +53,6 @@ public class PlayerStateManager : MonoBehaviour
 
     private void Start()
     {
-        // Başlangıç durumu
         currentState = IdleState;
         currentState.EnterState(this);
     }

@@ -21,6 +21,10 @@ public class PlayerWalkState : PlayerBaseState
         if (player.input.moveInput.magnitude < 0.1f) player.SwitchState(player.IdleState);
         if (player.input.isSprinting) player.SwitchState(player.SprintState);
         if (player.input.jumpPressed) player.SwitchState(player.JumpState);
+        if (player.input.attackPressed)
+        {
+            player.SwitchState(player.AttackState);
+        }
     }
 
     private Vector3 CalculateMoveDirection(PlayerStateManager player)
