@@ -31,6 +31,14 @@ public class PlayerAttackState : PlayerBaseState
         
         _attackTimer = 0;
         player.input.UseAttackInput();
+        
+        if (player.stats.currentStamina < 20f) 
+        {
+            player.SwitchState(player.IdleState);
+            return;
+        }
+
+        player.stats.UseStamina(20f);
     }
 
     public override void UpdateState(PlayerStateManager player)

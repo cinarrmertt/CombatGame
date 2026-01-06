@@ -28,6 +28,7 @@ public class PlayerStateManager : MonoBehaviour
     [HideInInspector] public PlayerLocomotionInput input;
     [HideInInspector] public Camera mainCamera;
     [HideInInspector] public Animator animator;
+    [HideInInspector] public PlayerStats stats;
 
     [Header("Movement Settings")]
     public float walkSpeed = 5f;
@@ -51,6 +52,7 @@ public class PlayerStateManager : MonoBehaviour
         input = GetComponent<PlayerLocomotionInput>();
         mainCamera = Camera.main;
         animator = GetComponent<Animator>();
+        stats = GetComponent<PlayerStats>();
     }
 
     private void Start()
@@ -69,20 +71,18 @@ public class PlayerStateManager : MonoBehaviour
     
     private void HandleAnimations()
     {
-        float targetSpeed = input.moveInput.magnitude;
-
-        if (currentState == ShieldState)
-        {
-            targetSpeed = (targetSpeed > 0.1f) ? 0.5f : 0f;
-        }
+        float targetSpeed = 0f;
         
-        if (currentState == ShieldState && targetSpeed > 0.1f) 
+        if (input.moveInput.magnitude > 0.1f)
         {
-            targetSpeed = 0.5f; 
-        }
-        else if (targetSpeed > 0.1f)
-        {
-            targetSpeed = input.isSprinting ? 1.0f : 0.5f;
+            if (currentState == SprintState)
+            {
+                targetSpeed = 1.0f; 
+            }
+            else
+            {
+                targetSpeed = 0.5f; 
+            }
         }
         else
         {
@@ -90,7 +90,6 @@ public class PlayerStateManager : MonoBehaviour
         }
         
         animator.SetFloat("Speed", targetSpeed, 0.1f, Time.deltaTime);
-        
         animator.SetBool("isGrounded", isGrounded);
     }
 

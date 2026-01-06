@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class PlayerShieldState : PlayerBaseState
 {
-    private float _shieldWalkSpeed = 2.5f;
+    private float _shieldWalkSpeed = 2f;
     private float _shieldRotationSpeed = 12f; 
 
     public override void EnterState(PlayerStateManager player)

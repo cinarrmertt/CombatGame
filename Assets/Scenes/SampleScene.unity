@@ -194,6 +194,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 141254025}
   m_CullTransparentMesh: 1
+--- !u!1 &173533820 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1491389860543775353, guid: b220f4274cf30c048aa348b23a1730a5, type: 3}
+  m_PrefabInstance: {fileID: 4266833877406069860}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &330585543
 GameObject:
   m_ObjectHideFlags: 0
@@ -1320,6 +1325,25 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2799516562006292176, guid: b220f4274cf30c048aa348b23a1730a5, type: 3}
   m_PrefabInstance: {fileID: 4266833877406069860}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1674610916
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 173533820}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef6ad47297d869f449f05c645e5fbf61, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  maxHealth: 100
+  currentHealth: 0
+  healthBarImage: {fileID: 141254027}
+  maxStamina: 100
+  currentStamina: 0
+  staminaRegenRate: 15
+  staminaBarImage: {fileID: 928754580}
 --- !u!43 &2091843822
 Mesh:
   m_ObjectHideFlags: 0
@@ -1550,10 +1574,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6988871230775682101, guid: b220f4274cf30c048aa348b23a1730a5, type: 3}
+      propertyPath: walkSpeed
+      value: 3
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1491389860543775353, guid: b220f4274cf30c048aa348b23a1730a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1674610916}
   m_SourcePrefab: {fileID: 100100000, guid: b220f4274cf30c048aa348b23a1730a5, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:

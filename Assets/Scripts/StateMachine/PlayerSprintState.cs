@@ -9,6 +9,14 @@ public class PlayerSprintState : PlayerBaseState
 
     public override void UpdateState(PlayerStateManager player)
     {
+        if (player.stats.currentStamina <= 1f)
+        {
+            player.SwitchState(player.WalkState);
+            return;
+        }
+        
+        player.stats.UseStamina(15f * Time.deltaTime);
+        
         Vector3 moveDirection = player.GetMovementDirection();
         player.controller.Move(moveDirection * player.sprintSpeed * Time.deltaTime);
         
@@ -27,7 +35,7 @@ public class PlayerSprintState : PlayerBaseState
         if (player.input.jumpPressed && player.controller.isGrounded)
             player.SwitchState(player.JumpState);
         
-        if (player.input.attackPressed)
+        if (player.input.attackPressed && player.stats.currentStamina > 20f)
         {
             player.SwitchState(player.AttackState);
         }

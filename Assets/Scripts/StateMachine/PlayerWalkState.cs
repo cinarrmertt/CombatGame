@@ -19,9 +19,12 @@ public class PlayerWalkState : PlayerBaseState
         }
         
         if (player.input.moveInput.magnitude < 0.1f) player.SwitchState(player.IdleState);
-        if (player.input.isSprinting) player.SwitchState(player.SprintState);
+        if (player.input.isSprinting && player.stats.currentStamina > 10f) 
+        {
+            player.SwitchState(player.SprintState);
+        }
         if (player.input.jumpPressed) player.SwitchState(player.JumpState);
-        if (player.input.attackPressed)
+        if (player.input.attackPressed && player.stats.currentStamina > 20f)
         {
             player.SwitchState(player.AttackState);
         }

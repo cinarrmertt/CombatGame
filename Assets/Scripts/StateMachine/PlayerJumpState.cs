@@ -4,6 +4,22 @@ public class PlayerJumpState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager player)
     {
+        if (player.stats.currentStamina <= 5f)
+        {
+            if (player.input.moveInput.magnitude > 0.1f)
+            {
+                player.SwitchState(player.WalkState);
+                return;
+            }
+            else
+            {
+                player.SwitchState(player.IdleState);
+                return;
+            }
+        }
+        
+        player.stats.UseStamina(10f);
+        
         player.verticalVelocity.y = Mathf.Sqrt(player.jumpHeight * -2f * player.gravity);
         player.SetDebugState(PlayerStateEnum.Jump);
         
