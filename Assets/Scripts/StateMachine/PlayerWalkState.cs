@@ -25,6 +25,10 @@ public class PlayerWalkState : PlayerBaseState
         {
             player.SwitchState(player.AttackState);
         }
+        if (player.input.shieldPressed)
+        {
+            player.SwitchState(player.ShieldState);
+        }
     }
 
     private Vector3 CalculateMoveDirection(PlayerStateManager player)

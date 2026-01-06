@@ -7,6 +7,7 @@ public enum PlayerStateEnum
     Sprint,
     Jump,
     Attack,
+    Shield,
 }
 public class PlayerStateManager : MonoBehaviour
 {
@@ -20,6 +21,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerSprintState SprintState = new PlayerSprintState();
     public PlayerJumpState JumpState = new PlayerJumpState();
     public PlayerAttackState AttackState = new PlayerAttackState();
+    public PlayerShieldState ShieldState = new PlayerShieldState();
     
     [Header("References")]
     [HideInInspector] public CharacterController controller;
@@ -67,12 +69,24 @@ public class PlayerStateManager : MonoBehaviour
     
     private void HandleAnimations()
     {
-        float inputMagnitude = input.moveInput.magnitude;
-        float targetSpeed = 0f;
+        float targetSpeed = input.moveInput.magnitude;
 
-        if (inputMagnitude > 0.1f)
+        if (currentState == ShieldState)
+        {
+            targetSpeed = (targetSpeed > 0.1f) ? 0.5f : 0f;
+        }
+        
+        if (currentState == ShieldState && targetSpeed > 0.1f) 
+        {
+            targetSpeed = 0.5f; 
+        }
+        else if (targetSpeed > 0.1f)
         {
             targetSpeed = input.isSprinting ? 1.0f : 0.5f;
+        }
+        else
+        {
+            targetSpeed = 0f; 
         }
         
         animator.SetFloat("Speed", targetSpeed, 0.1f, Time.deltaTime);

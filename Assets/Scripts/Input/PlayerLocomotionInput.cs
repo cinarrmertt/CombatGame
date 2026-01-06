@@ -8,11 +8,10 @@ public class PlayerLocomotionInput : MonoBehaviour,PlayerControls.IPlayerMapActi
     public Vector2 moveInput { get; private set; }
     public Vector2 lookInput { get; private set; }
     public float scrollInput { get; private set; }
-    
     public bool isSprinting { get; private set; }
     public bool jumpPressed { get; private set; }
-    
     public bool attackPressed { get; private set; }
+    public bool shieldPressed { get; private set; }
 
     private void OnEnable()
     {
@@ -62,5 +61,10 @@ public class PlayerLocomotionInput : MonoBehaviour,PlayerControls.IPlayerMapActi
     {
         if (context.started) attackPressed = true;
         else if (context.canceled) attackPressed = false;
+    }
+
+    public void OnShield(InputAction.CallbackContext context)
+    {
+        shieldPressed = context.ReadValueAsButton();
     }
 }

@@ -31,6 +31,10 @@ public class PlayerSprintState : PlayerBaseState
         {
             player.SwitchState(player.AttackState);
         }
+        if (player.input.shieldPressed)
+        {
+            player.SwitchState(player.ShieldState);
+        }
     }
 
     public override void ExitState(PlayerStateManager player) { }
