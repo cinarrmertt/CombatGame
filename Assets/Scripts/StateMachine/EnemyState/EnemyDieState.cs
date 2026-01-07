@@ -1,0 +1,24 @@
+using UnityEngine;
+
+public class EnemyDieState : EnemyBaseState
+{
+    public override void EnterState(EnemyStateManager enemy)
+    {
+        enemy.SetDebugState(EnemyState.Die);
+        
+        enemy.isDead = true; 
+        enemy.agent.isStopped = true; 
+        enemy.agent.enabled = false; 
+        
+        enemy.animator.SetTrigger("Die");
+        
+        Collider col = enemy.GetComponent<Collider>();
+        if (col != null) col.enabled = false;
+
+        Debug.Log("Düşman devrildi!");
+    }
+
+    public override void UpdateState(EnemyStateManager enemy)
+    {
+    }
+}
