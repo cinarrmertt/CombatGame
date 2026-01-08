@@ -28,7 +28,7 @@ public class EnemyStateManager : MonoBehaviour, IDamageable
 
     [Header("Detection Settings")]
     public float detectionRange = 10f;
-    public float attackRange = 2f;
+    public float attackRange = 1.5f;
 
     [HideInInspector] public Transform player;
     [HideInInspector] public Animator animator;
@@ -36,6 +36,10 @@ public class EnemyStateManager : MonoBehaviour, IDamageable
     
     private Vector3 _impactVelocity;
     private float _damping = 5f;
+    
+    [Header("Visuals")]
+    public GameObject rangeIndicator; 
+    public bool showRangeAlways = true;
 
     void Awake()
     {
@@ -47,6 +51,14 @@ public class EnemyStateManager : MonoBehaviour, IDamageable
 
     void Start()
     {
+        if (rangeIndicator != null)
+        {
+            rangeIndicator.SetActive(showRangeAlways);
+            
+            float scale = attackRange; 
+            rangeIndicator.transform.localScale = new Vector3(scale, 1f, scale);
+        }
+        
         SwitchState(IdleState);
     }
 

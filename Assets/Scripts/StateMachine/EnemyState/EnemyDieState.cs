@@ -6,7 +6,11 @@ public class EnemyDieState : EnemyBaseState
     {
         enemy.SetDebugState(EnemyState.Die);
         
-        enemy.isDead = true; 
+        enemy.isDead = true;
+        
+        if (enemy.rangeIndicator != null) 
+            enemy.rangeIndicator.SetActive(false);
+        
         enemy.agent.isStopped = true; 
         enemy.agent.enabled = false; 
         

@@ -1,29 +1,29 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-public class PlayerStats : MonoBehaviour,IDamageable
+public class PlayerStats : MonoBehaviour, IDamageable
 {
-    [Header("References")]
-    private PlayerStateManager player;
-    
-    [Header("Health")]
-    public float maxHealth = 100f;
+    [Header("References")] private PlayerStateManager player;
+
+    [Header("Health")] public float maxHealth = 100f;
     public float currentHealth;
     public Image healthBarImage;
 
-    [Header("Stamina")]
-    public float maxStamina = 100f;
+    [Header("Stamina")] public float maxStamina = 100f;
     public float currentStamina;
     public float staminaRegenRate = 15f;
     public Image staminaBarImage;
 
     private float _regenTimer;
-    private const float RegenDelay = 1.5f; 
+    private const float RegenDelay = 1.5f;
+    
+    [Header("VFX Settings")]
+    public GameObject bloodVFXPrefab;
 
     private void Awake()
     {
         player = GetComponent<PlayerStateManager>();
-        
+
         currentHealth = maxHealth;
         currentStamina = maxStamina;
     }
@@ -55,13 +55,64 @@ public class PlayerStats : MonoBehaviour,IDamageable
     {
         currentStamina -= amount;
         currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
-        
-        _regenTimer = RegenDelay; 
+
+        _regenTimer = RegenDelay;
     }
 
     public void TakeDamage(float damageAmount, float knockbackForce, Vector3 hitPosition)
     {
         if (player.isDead) return;
+
+        if (player.currentState == player.ShieldState)
+        {
+            Vector3 playerPos = new Vector3(transform.position.x, 0, transform.position.z);
+            Vector3 enemyHitPos = new Vector3(hitPosition.x, 0, hitPosition.z);
+            Vector3 dirToEnemy = (enemyHitPos - playerPos).normalized;
+            
+            float dotProduct = Vector3.Dot(transform.forward, dirToEnemy);
+            
+            if (dotProduct > -0.3f) 
+            {
+                Debug.Log("Mert kralım, yanlardan gelen darbe de engellendi! Açı: " + dotProduct);
+                
+                player.ApplyKnockback(dirToEnemy * -1, knockbackForce * 0.2f);
+            
+                return;
+            }
+        }
+        
+        currentHealth -= damageAmount;
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth); 
+        
+        if (healthBarImage != null)
+        {
+            healthBarImage.fillAmount = currentHealth / maxHealth;
+        }
+        
+        if (bloodVFXPrefab != null)
+        {
+            Vector3 spawnPos = transform.position + Vector3.up * Random.Range(1.0f, 1.5f);
+            
+            GameObject blood = Instantiate(bloodVFXPrefab, spawnPos, Quaternion.identity);
+            
+            Vector3 lookDir = (hitPosition - transform.position).normalized;
+            blood.transform.forward = lookDir;
+            
+            Destroy(blood, 2f);
+        }
+        
+        Vector3 knockbackDir = (transform.position - hitPosition).normalized;
+        knockbackDir.y = 0; 
+
+        player.ApplyKnockback(knockbackDir, knockbackForce);
+        player.animator.SetTrigger("GetHit");
+        
+        if (currentHealth <= 0)
+        {
+            Debug.Log("Karakter elendi...");
+            player.SwitchState(player.DieState);
+        }
+    
 
         currentHealth -= damageAmount;
         UpdateUI();
