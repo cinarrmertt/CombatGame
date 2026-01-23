@@ -103,7 +103,6 @@ public class EnemyStateManager : MonoBehaviour, IDamageable
         if (currentHealth <= 0)
         { 
             SwitchState(DieState);
-            
             Destroy(gameObject,1.25f);
         } 
     }

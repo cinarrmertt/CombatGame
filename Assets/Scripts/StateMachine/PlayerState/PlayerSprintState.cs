@@ -39,7 +39,7 @@ public class PlayerSprintState : PlayerBaseState
         {
             player.SwitchState(player.AttackState);
         }
-        if (player.input.shieldPressed)
+        if (player.input.shieldPressed && player.hasShield)
         {
             player.SwitchState(player.ShieldState);
         }

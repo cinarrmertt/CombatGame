@@ -18,6 +18,8 @@ public class EnemyDieState : EnemyBaseState
         
         Collider col = enemy.GetComponent<Collider>();
         if (col != null) col.enabled = false;
+        
+        enemy.EndEnemyAttack();
     }
 
     public override void UpdateState(EnemyStateManager enemy)

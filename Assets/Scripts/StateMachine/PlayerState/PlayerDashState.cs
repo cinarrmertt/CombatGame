@@ -4,7 +4,7 @@ public class PlayerDashState : PlayerBaseState
 {
     private float _dashTimer;
     public float dashForce = 7.5f;
-    public float dashDuration = .86f; 
+    public float dashDuration = .5f; 
 
     public override void EnterState(PlayerStateManager player)
     {

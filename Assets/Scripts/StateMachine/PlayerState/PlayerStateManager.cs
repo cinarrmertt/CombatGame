@@ -16,10 +16,11 @@ public enum PlayerStateEnum
 public class PlayerStateManager : MonoBehaviour
 {
     [Header("Debug")]
-    [SerializeField] private PlayerStateEnum currentEnumState; 
+    [SerializeField] private PlayerStateEnum currentEnumState; //güncel state debug için 
     
     [Header("States")]
-    public PlayerBaseState currentState;
+    public PlayerBaseState currentState; //base state referansı
+    
     public PlayerIdleState IdleState = new PlayerIdleState();
     public PlayerWalkState WalkState = new PlayerWalkState();
     public PlayerSprintState SprintState = new PlayerSprintState();
@@ -28,6 +29,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerShieldState ShieldState = new PlayerShieldState();
     public PlayerDieState DieState = new PlayerDieState();
     public PlayerDashState  DashState = new PlayerDashState();
+    
     public bool isDead = false;
     
     [Header("References")]
@@ -85,6 +87,9 @@ public class PlayerStateManager : MonoBehaviour
         currentState = IdleState;
         currentState.EnterState(this);
         currentActiveWeapon = ActiveWeapon.Sword;
+
+        hasSword = true;
+        hasShield = true;
     }
 
     private void Update()
@@ -100,7 +105,6 @@ public class PlayerStateManager : MonoBehaviour
         _impactVelocity = Vector3.Lerp(_impactVelocity, Vector3.zero, _damping * Time.deltaTime);
         
         CheckGround();
-        currentState.UpdateState(this); 
         ApplyGravity(); 
         HandleAnimations();
         HandleEquipmentInput();
