@@ -12,6 +12,8 @@ public class PlayerLocomotionInput : MonoBehaviour,PlayerControls.IPlayerMapActi
     public bool jumpPressed { get; private set; }
     public bool attackPressed { get; private set; }
     public bool shieldPressed { get; private set; }
+    public bool dashPressed { get; private set; }
+    
 
     private void OnEnable()
     {
@@ -29,6 +31,7 @@ public class PlayerLocomotionInput : MonoBehaviour,PlayerControls.IPlayerMapActi
     }
     
     public void UseAttackInput() => attackPressed = false;
+    public void UseDashInput() => dashPressed = false;
     
     public void OnMove(InputAction.CallbackContext context)
     {
@@ -66,5 +69,11 @@ public class PlayerLocomotionInput : MonoBehaviour,PlayerControls.IPlayerMapActi
     public void OnShield(InputAction.CallbackContext context)
     {
         shieldPressed = context.ReadValueAsButton();
+    }
+
+    public void OnRoll(InputAction.CallbackContext context)
+    {
+        if (context.started) dashPressed = true;
+        else if (context.canceled) dashPressed = false;
     }
 }

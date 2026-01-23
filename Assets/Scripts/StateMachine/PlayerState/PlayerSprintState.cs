@@ -43,6 +43,10 @@ public class PlayerSprintState : PlayerBaseState
         {
             player.SwitchState(player.ShieldState);
         }
+        if (player.input.dashPressed && player.stats.currentStamina > 10f)
+{
+    player.SwitchState(player.DashState);
+}
     }
 
     public override void ExitState(PlayerStateManager player) { }

@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public enum PlayerStateEnum
 {
@@ -9,6 +11,7 @@ public enum PlayerStateEnum
     Attack,
     Shield,
     Die,
+    Dash,
 }
 public class PlayerStateManager : MonoBehaviour
 {
@@ -24,6 +27,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerAttackState AttackState = new PlayerAttackState();
     public PlayerShieldState ShieldState = new PlayerShieldState();
     public PlayerDieState DieState = new PlayerDieState();
+    public PlayerDashState  DashState = new PlayerDashState();
     public bool isDead = false;
     
     [Header("References")]
@@ -53,7 +57,20 @@ public class PlayerStateManager : MonoBehaviour
     [Header("Knockback Settings")]
     private Vector3 _impactVelocity;
     private float _damping = 5f;
+    
+    [Header("Equipment States")]
+    public bool hasSword = true;  
+    public bool hasBow = false;   
+    public bool hasShield = false; 
 
+    [Header("Equipment Objects")]
+    public GameObject swordModel;
+    public GameObject bowModel;
+    public GameObject shieldModel;
+    
+    public enum ActiveWeapon { None, Sword, Bow }
+    public ActiveWeapon currentActiveWeapon = ActiveWeapon.Sword;
+    
     private void Awake()
     {
         controller = GetComponent<CharacterController>();
@@ -67,6 +84,7 @@ public class PlayerStateManager : MonoBehaviour
     {
         currentState = IdleState;
         currentState.EnterState(this);
+        currentActiveWeapon = ActiveWeapon.Sword;
     }
 
     private void Update()
@@ -84,7 +102,8 @@ public class PlayerStateManager : MonoBehaviour
         CheckGround();
         currentState.UpdateState(this); 
         ApplyGravity(); 
-        HandleAnimations(); 
+        HandleAnimations();
+        HandleEquipmentInput();
     }
     
     private void HandleAnimations()
@@ -165,5 +184,100 @@ public class PlayerStateManager : MonoBehaviour
     public void ApplyKnockback(Vector3 direction, float force)
     {
         _impactVelocity = direction * force;
+    }
+    
+    public void SwitchWeapon(ActiveWeapon targetWeapon)
+    {
+        if (currentActiveWeapon == targetWeapon) return;
+
+        StartCoroutine(SwitchWeaponRoutine(targetWeapon));
+    }
+
+    IEnumerator SwitchWeaponRoutine(ActiveWeapon targetWeapon)
+    {
+        yield return new WaitForSeconds(0.15f);
+        
+        currentActiveWeapon = targetWeapon;
+        UpdateEquipmentVisuals();
+        
+        string targetAnimState = (targetWeapon == ActiveWeapon.Bow) ? "Bow_Locomotion" : "Sword_Locomotion";
+        
+        animator.CrossFade(targetAnimState, 0.25f);
+    }
+    
+    void HandleEquipmentInput()
+    {
+        if (Input.GetKeyDown(KeyCode.Alpha1))
+        {
+            EquipSword();
+        }
+        
+        if (Input.GetKeyDown(KeyCode.Alpha2))
+        {
+            EquipBow();
+        }
+        
+        if (Input.GetKeyDown(KeyCode.Alpha3))
+        {
+            ToggleShield();
+        }
+        
+        if (Input.GetKeyDown(KeyCode.Alpha4))
+        {
+            UseHealthPotion();
+        }
+    }
+
+    void EquipSword()
+    { 
+        currentActiveWeapon = ActiveWeapon.Sword;
+        
+        hasSword = true;   
+        hasBow = false;    
+    
+        UpdateEquipmentVisuals();
+    }
+
+    void EquipBow()
+    {
+        currentActiveWeapon = ActiveWeapon.Bow;
+        
+        hasBow = true;     
+        hasSword = false;  
+        hasShield = false;
+
+        UpdateEquipmentVisuals();
+    }
+
+    void ToggleShield()
+    {
+        if (currentActiveWeapon == ActiveWeapon.Bow)
+        {
+            currentActiveWeapon = ActiveWeapon.Sword;
+            hasBow = false;     
+            hasSword = true;    
+            hasShield = true;   
+        }
+        else 
+        {
+            hasShield = !hasShield; 
+        }
+        
+        UpdateEquipmentVisuals();
+    }
+
+    void UseHealthPotion()
+    {
+        stats.Heal(25f);
+    }
+    
+    public void UpdateEquipmentVisuals()
+    {
+        if (swordModel != null) swordModel.SetActive(currentActiveWeapon == ActiveWeapon.Sword);
+        if (bowModel != null) bowModel.SetActive(currentActiveWeapon == ActiveWeapon.Bow);
+        if (shieldModel != null) shieldModel.SetActive(hasShield);
+        
+        animator.SetInteger("WeaponType", (int)currentActiveWeapon - 1);
+        animator.SetBool("isShielding", hasShield);
     }
 }

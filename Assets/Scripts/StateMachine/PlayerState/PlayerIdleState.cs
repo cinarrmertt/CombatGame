@@ -1,3 +1,5 @@
+using UnityEngine;
+using System;
 public class PlayerIdleState : PlayerBaseState
 {
     public override void EnterState(PlayerStateManager player)
@@ -21,6 +23,10 @@ public class PlayerIdleState : PlayerBaseState
         if (player.input.shieldPressed)
         {
             player.SwitchState(player.ShieldState);
+        }
+        if (player.input.dashPressed && player.stats.currentStamina > 10f)
+        {
+            player.SwitchState(player.DashState);
         }
     }
 

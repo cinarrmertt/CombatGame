@@ -13,18 +13,16 @@ public class EnemyRunState : EnemyBaseState
     {
         float distance = Vector3.Distance(enemy.transform.position, enemy.player.position);
         
-        enemy.agent.SetDestination(enemy.player.position);
-        
-        if (distance > enemy.detectionRange)
-        {
-            enemy.agent.isStopped = true;
-            enemy.agent.velocity = Vector3.zero;
-            enemy.SwitchState(enemy.IdleState);
-        }
-        
         if (distance <= enemy.attackRange)
         {
             enemy.SwitchState(enemy.AttackState);
+            return;
+        }
+        
+        if (enemy.agent.enabled)
+        {
+            enemy.agent.isStopped = false;
+            enemy.agent.SetDestination(enemy.player.position);
         }
     }
 }

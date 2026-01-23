@@ -5,11 +5,13 @@ public class PlayerStats : MonoBehaviour, IDamageable
 {
     [Header("References")] private PlayerStateManager player;
 
-    [Header("Health")] public float maxHealth = 100f;
+    [Header("Health")] 
+    public float maxHealth = 100f;
     public float currentHealth;
     public Image healthBarImage;
 
-    [Header("Stamina")] public float maxStamina = 100f;
+    [Header("Stamina")] 
+    public float maxStamina = 100f;
     public float currentStamina;
     public float staminaRegenRate = 15f;
     public Image staminaBarImage;
@@ -50,6 +52,18 @@ public class PlayerStats : MonoBehaviour, IDamageable
             currentStamina = Mathf.Clamp(currentStamina, 0, maxStamina);
         }
     }
+    
+    public void Heal(float healAmount)
+    {
+        currentHealth += healAmount;
+        
+        currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
+        
+        if (healthBarImage != null)
+        {
+            healthBarImage.fillAmount = currentHealth / maxHealth;
+        }
+    }
 
     public void UseStamina(float amount)
     {
@@ -71,9 +85,9 @@ public class PlayerStats : MonoBehaviour, IDamageable
             
             float dotProduct = Vector3.Dot(transform.forward, dirToEnemy);
             
-            if (dotProduct > -0.3f) 
+            if (dotProduct > -0.9f) 
             {
-                Debug.Log("Mert kralım, yanlardan gelen darbe de engellendi! Açı: " + dotProduct);
+                player.animator.SetTrigger("BlockHit");
                 
                 player.ApplyKnockback(dirToEnemy * -1, knockbackForce * 0.2f);
             
@@ -109,7 +123,6 @@ public class PlayerStats : MonoBehaviour, IDamageable
         
         if (currentHealth <= 0)
         {
-            Debug.Log("Karakter elendi...");
             player.SwitchState(player.DieState);
         }
     
@@ -119,7 +132,6 @@ public class PlayerStats : MonoBehaviour, IDamageable
 
         if (currentHealth <= 0)
         {
-            Debug.Log("Karakter öldü, State değişiyor!"); 
             player.SwitchState(player.DieState);
         }
         else
@@ -130,8 +142,7 @@ public class PlayerStats : MonoBehaviour, IDamageable
 
     public void PlayerDie()
     {
-        Debug.Log("Karakter Öldü! Sahne Yeniden Başlatılıyor...");
-        Destroy(gameObject,1.25f);
+        Destroy(gameObject,2f);
     }
     
     private void UpdateUI()

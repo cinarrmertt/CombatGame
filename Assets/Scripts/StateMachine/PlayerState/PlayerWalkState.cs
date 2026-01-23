@@ -32,6 +32,10 @@ public class PlayerWalkState : PlayerBaseState
         {
             player.SwitchState(player.ShieldState);
         }
+        if (player.input.dashPressed && player.stats.currentStamina > 10f)
+        {
+            player.SwitchState(player.DashState);
+        }
     }
 
     private Vector3 CalculateMoveDirection(PlayerStateManager player)

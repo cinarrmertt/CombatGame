@@ -27,7 +27,17 @@ public class PlayerAttackState : PlayerBaseState
         else
             _targetRotation = player.transform.rotation;
         
-        player.animator.CrossFade("Attack", 0.1f);
+     
+        if (player.currentActiveWeapon == PlayerStateManager.ActiveWeapon.Sword)
+        {
+            player.animator.CrossFade("Attack",0.1f);
+           
+        }
+        
+        else if (player.currentActiveWeapon == PlayerStateManager.ActiveWeapon.Bow) 
+        {
+            player.animator.SetTrigger("BowAttack");
+        }
         
         _attackTimer = 0;
         player.input.UseAttackInput();
