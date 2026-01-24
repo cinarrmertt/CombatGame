@@ -28,6 +28,10 @@ public class PlayerIdleState : PlayerBaseState
         {
             player.SwitchState(player.DashState);
         }
+        if (player.input.shieldPressed && player.currentActiveWeapon == PlayerStateManager.ActiveWeapon.Bow)
+        {
+            player.SwitchState(player.AimState);
+        }
     }
 
     public override void ExitState(PlayerStateManager player) { }

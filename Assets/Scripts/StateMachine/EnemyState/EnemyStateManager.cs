@@ -1,5 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 
 public enum EnemyState
 {
@@ -41,6 +43,13 @@ public class EnemyStateManager : MonoBehaviour, IDamageable
     public GameObject rangeIndicator; 
     public bool showRangeAlways = true;
 
+    [Header("UI References")]
+    public GameObject healthBarCanvas; 
+    public Image healthFillImage;      
+    public float displayTime = 2f;     
+    
+    private Coroutine hideCoroutine;
+    
     void Awake()
     {
         currentHealth = maxHealth;
@@ -51,6 +60,8 @@ public class EnemyStateManager : MonoBehaviour, IDamageable
 
     void Start()
     {
+        healthBarCanvas.SetActive(false);
+        
         if (rangeIndicator != null)
         {
             rangeIndicator.SetActive(showRangeAlways);
@@ -93,6 +104,8 @@ public class EnemyStateManager : MonoBehaviour, IDamageable
         if (isDead) return;
 
         currentHealth -= damageAmount;
+        UpdateHealthBar();
+        healthBarCanvas.SetActive(true);
     
         animator.SetTrigger("GetHit");
     
@@ -107,6 +120,25 @@ public class EnemyStateManager : MonoBehaviour, IDamageable
         } 
     }
 
+    void UpdateHealthBar()
+    {
+        healthFillImage.fillAmount = currentHealth / maxHealth;
+    }
+
+    IEnumerator HideBarAfterDelay()
+    {
+        yield return new WaitForSeconds(displayTime);
+        healthBarCanvas.SetActive(false);
+    }
+
+    void LateUpdate()
+    {
+        if (healthBarCanvas.activeSelf)
+        {
+            healthBarCanvas.transform.LookAt(transform.position + Camera.main.transform.rotation * Vector3.forward,
+                Camera.main.transform.rotation * Vector3.up);
+        }
+    }
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

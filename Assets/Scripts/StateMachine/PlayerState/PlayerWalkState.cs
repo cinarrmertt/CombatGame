@@ -36,6 +36,10 @@ public class PlayerWalkState : PlayerBaseState
         {
             player.SwitchState(player.DashState);
         }
+        if (player.input.shieldPressed && player.currentActiveWeapon == PlayerStateManager.ActiveWeapon.Bow)
+        {
+            player.SwitchState(player.AimState);
+        }
     }
 
     private Vector3 CalculateMoveDirection(PlayerStateManager player)

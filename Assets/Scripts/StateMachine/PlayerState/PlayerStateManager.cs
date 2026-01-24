@@ -12,6 +12,7 @@ public enum PlayerStateEnum
     Shield,
     Die,
     Dash,
+    Aim,
 }
 public class PlayerStateManager : MonoBehaviour
 {
@@ -29,6 +30,7 @@ public class PlayerStateManager : MonoBehaviour
     public PlayerShieldState ShieldState = new PlayerShieldState();
     public PlayerDieState DieState = new PlayerDieState();
     public PlayerDashState  DashState = new PlayerDashState();
+    public PlayerAimState AimState = new PlayerAimState();
     
     public bool isDead = false;
     
@@ -39,6 +41,7 @@ public class PlayerStateManager : MonoBehaviour
     [HideInInspector] public Animator animator;
     [HideInInspector] public PlayerStats stats;
     public WeaponSphereCast weaponSphereCast;
+    public GameObject crosshair;
 
     [Header("Movement Settings")]
     public float walkSpeed = 5f;
@@ -69,6 +72,7 @@ public class PlayerStateManager : MonoBehaviour
     public GameObject swordModel;
     public GameObject bowModel;
     public GameObject shieldModel;
+    public GameObject arrowPrefab;
     
     public enum ActiveWeapon { None, Sword, Bow }
     public ActiveWeapon currentActiveWeapon = ActiveWeapon.Sword;
@@ -90,6 +94,8 @@ public class PlayerStateManager : MonoBehaviour
 
         hasSword = true;
         hasShield = true;
+        
+        crosshair.SetActive(false);
     }
 
     private void Update()
