@@ -191,6 +191,15 @@ public class PlayerStateManager : MonoBehaviour
         weaponSphereCast.StopCast();
     }
     
+    public void ExecuteArrowFire()
+    {
+        // Eğer şu an AimState içindeysek, o state'in içindeki asıl ateş etme kodunu çalıştır
+        if (currentState is PlayerAimState aimState)
+        {
+            aimState.FirePhysicalArrow(this);
+        }
+    }
+    
     public void ApplyKnockback(Vector3 direction, float force)
     {
         _impactVelocity = direction * force;

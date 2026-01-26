@@ -1,14 +1,21 @@
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.UI;
+using UnityEngine.Rendering.Universal;
 
 public class PlayerStats : MonoBehaviour, IDamageable
 {
-    [Header("References")] private PlayerStateManager player;
+    [Header("References")] 
+    private PlayerStateManager player;
+    public Volume volume;
 
     [Header("Health")] 
     public float maxHealth = 100f;
     public float currentHealth;
     public Image healthBarImage;
+    
+    private Vignette _vignette;
+    public float maxIntensity = 0.5f; 
 
     [Header("Stamina")] 
     public float maxStamina = 100f;
@@ -21,6 +28,8 @@ public class PlayerStats : MonoBehaviour, IDamageable
     
     [Header("VFX Settings")]
     public GameObject bloodVFXPrefab;
+    public GameObject healEffectPrefab;
+
 
     private void Awake()
     {
@@ -28,6 +37,11 @@ public class PlayerStats : MonoBehaviour, IDamageable
 
         currentHealth = maxHealth;
         currentStamina = maxStamina;
+        
+        if (volume.profile.TryGet(out _vignette))
+        {
+            _vignette.intensity.value = 0;
+        }
     }
 
     private void Update()
@@ -41,6 +55,13 @@ public class PlayerStats : MonoBehaviour, IDamageable
             RegenerateStamina();
         }
 
+        if (_vignette ==null || player == null) return;
+
+        float healthPercent = currentHealth / maxHealth;
+        float targetIntensity = (1f - healthPercent) * maxIntensity;
+        if (healthPercent > 0.4f) targetIntensity = 0;
+        _vignette.intensity.value = Mathf.Lerp(_vignette.intensity.value, targetIntensity, Time.deltaTime * 2f);
+        
         UpdateUI();
     }
 
@@ -55,6 +76,8 @@ public class PlayerStats : MonoBehaviour, IDamageable
     
     public void Heal(float healAmount)
     {
+        if (currentHealth >= maxHealth) return;
+       
         currentHealth += healAmount;
         
         currentHealth = Mathf.Clamp(currentHealth, 0, maxHealth);
@@ -62,6 +85,13 @@ public class PlayerStats : MonoBehaviour, IDamageable
         if (healthBarImage != null)
         {
             healthBarImage.fillAmount = currentHealth / maxHealth;
+        }
+
+        if (healEffectPrefab != null)
+        {
+            GameObject effect = Instantiate(healEffectPrefab, transform.position, Quaternion.identity);
+            effect.transform.SetParent(this.transform);
+            Destroy(effect, 1.5f);
         }
     }
 

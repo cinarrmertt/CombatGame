@@ -8,6 +8,13 @@ public class EnemyDieState : EnemyBaseState
         
         enemy.isDead = true;
         
+        enemy.GetComponent<Collider>().enabled = false;
+        
+        if (enemy.enemyWeapon != null) 
+        {
+            enemy.enemyWeapon.enabled = false;
+        }
+        
         if (enemy.rangeIndicator != null) 
             enemy.rangeIndicator.SetActive(false);
         
@@ -20,6 +27,7 @@ public class EnemyDieState : EnemyBaseState
         if (col != null) col.enabled = false;
         
         enemy.EndEnemyAttack();
+        enemy.animator.ResetTrigger("Attack");
     }
 
     public override void UpdateState(EnemyStateManager enemy)

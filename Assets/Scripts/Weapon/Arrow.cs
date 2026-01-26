@@ -12,7 +12,7 @@ public class Arrow : MonoBehaviour
     void Start()
     {
         _rb = GetComponent<Rigidbody>();
-        _rb.linearVelocity = -transform.forward * speed;
+        _rb.linearVelocity = transform.forward * speed;
         _rb.useGravity = false; 
     }
 

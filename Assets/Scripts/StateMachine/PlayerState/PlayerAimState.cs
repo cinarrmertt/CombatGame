@@ -40,36 +40,28 @@ public class PlayerAimState : PlayerBaseState
         
         if (player.input.attackPressed)
         {
-            FireArrow(player);
+            player.animator.SetTrigger("FireArrow");
             player.input.UseAttackInput();
         }
     }
 
-    private void FireArrow(PlayerStateManager player)
+    public void FirePhysicalArrow(PlayerStateManager player)
     {
-        player.animator.SetTrigger("FireArrow");
-        
         Ray ray = player.mainCamera.ViewportPointToRay(new Vector3(0.5f, 0.5f, 0));
         RaycastHit hit;
-        Vector3 targetPoint;
-        
-        if (Physics.Raycast(ray, out hit, 1000f))
+        Vector3 targetPoint = ray.GetPoint(100f);
+
+        if (Physics.Raycast(ray, out hit, 100f))
         {
             targetPoint = hit.point;
         }
-        else
-        {
-            targetPoint = ray.GetPoint(1000f);
-        }
-        
+
         Vector3 spawnPos = player.transform.position + Vector3.up * 1.5f + player.transform.forward * 0.5f;
-        
         Vector3 aimDirection = (targetPoint - spawnPos).normalized;
-        
+
         if (player.arrowPrefab != null)
         {
-            GameObject arrow = Object.Instantiate(player.arrowPrefab, spawnPos, 
-                Quaternion.LookRotation(aimDirection) * Quaternion.Euler(0, 180, 0));
+            Object.Instantiate(player.arrowPrefab, spawnPos, Quaternion.LookRotation(aimDirection));
         }
     }
     
